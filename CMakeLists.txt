@@ -5,7 +5,7 @@ set(BIN_NAME "vlm_edge_studio")
 
 # Define version info
 set(APP_VERSION_MAJOR 1)
-set(APP_VERSION_MINOR 0)
+set(APP_VERSION_MINOR 3)
 set(APP_VERSION_PATCH 0)
 
 # Project definition with version

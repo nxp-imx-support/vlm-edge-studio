@@ -11,6 +11,30 @@
 Experience real-time video analysis at the edge with **Ara240**, powered by NXP’s **VLM Edge Studio**. This solution delivers instant, text-based descriptions of live video feeds driven by advanced vision-language intelligence. By running *Video Language Models* (VLMs) locally on the NXP **Ara240** *Discrete Neural Processing Unit* (DNPU) it interprets visual events as they happen, ensuring high-performance, low-latency scene understanding without relying on the cloud.
 Designed to showcase the performance, scalability, and responsiveness of the **Ara240** architecture, this application demonstrates the power of localized intelligence by executing advanced AI workloads directly at the edge. By leveraging the **Ara240** compute capabilities for high-performance, on-device inference, the system eliminates cloud dependency and drastically reduces latency. The result is real-time, autonomous decision-making engineered for next-generation smart cameras, industrial automation, and intelligent edge ecosystems.  
 
+## Key Features
+
+- User-friendly GUI for model selection and prompt submission
+- Real-time streaming token responses via Server-Sent Events (SSE)
+- Integration with eIQ AAF connector for HTTP-based communication
+- Model loading/unloading with progress tracking
+- Performance metrics display (TTFT, TPS)
+- Support for Qwen2.5 VL 7B model
+- Image and video analysis: Qwen2.5-VL-7B-Instruct supported in both image and video modes
+- Endpoint support: Configurable backend endpoints for flexible deployment
+- Automatic model download: Models fetched directly from NXP Hugging Face repository
+- Camera integration: Live camera stream with video recording
+- GoPoint launcher: Dedicated launcher integration for GoPoint
+- Model loading progress: Animated progress bar with time estimation per model
+- Runtime model configuration: Adjust generation parameters (Max Tokens, Temperature, Top K, Top P) without reloading
+
+## Target Applications
+
+- Smart cameras with scene understanding
+- Industrial automation with visual inspection
+- Intelligent edge ecosystems
+- Real-time video analysis
+- Autonomous decision-making systems
+
 ## Table of Contents
 1. [Software](#step1)
 2. [Hardware](#step2)
@@ -134,7 +158,6 @@ VLM generation parameters can be adjusted at any time without reloading the mode
 - **Reset** — restores all fields to the default values for the currently selected model. Defaults are read from `server_config.json` at startup and overlaid with per-model values from `generation_config.json` when a model is selected. When a model is ejected, the parameters return to the global `server_config.json` baseline.
 - **Apply** — commits the current values to the backend. The button is disabled until all four fields contain valid values. Changes will take effect on the next prompt submission.
 
-
 ### 4.4 Image & Video Analysis Modes
 
 VLM Edge Studio supports two analysis modes, driven by the capabilities of the loaded model.
@@ -192,9 +215,7 @@ Camera captures are written to the mode's asset folder with a consistent, timest
 ## 5. FAQs<a name="step5"></a>
 ### 5.1 Limitations
 
-
 A single instance of the program **cannot run multiple models simultaneously across different endpoints**. Model selection is limited to one per instance, regardless of the number of endpoints available.
-
 
 ### 5.2 UI not rendered correctly in higher resolution monitors
 
@@ -216,7 +237,6 @@ If your board reboots when submitting a prompt for inference, the issue may be r
 ### 5.4 Roadmap
 
 Support for running multiple models on separate endpoints within a single instance is under consideration for future releases. This enhancement would enable more flexible and scalable deployments, especially in multi-endpoint environments.
-
 
 ## 6. Support<a name="step6"></a>
 
@@ -252,7 +272,9 @@ Questions regarding the content/correctness of this example can be entered as Is
 | Version | Description / Update                           | Date                        |
 |:-------:|------------------------------------------------|----------------------------:|
 | 1.0     | Initial release on Application Code Hub        | September 30<sup>th</sup> 2026 |
+| 1.3.0   | Q4'2026 release. Refer to CHANGELOG.md for details. | November 20<sup>th</sup>  2026 |
 
 ## ⚖️ Licensing
 
 This repository is licensed under the [LA_OPT_Online Code Hosting NXP_Software_License](./LICENSE.txt) license.
+
